@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乙醇球棍模型 · 分子结构 · Visual Coding 3D 场景 · 中等</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  /* 配色：浅底影棚 + 一个强调色 */
+  --paper: #FBF9F5;
+  --paper-2: #EAE5DC;
+  --ink: #14161C;
+  --ink-2: #5A5E6B;
+  --accent: #E11D48;
+  --accent-soft: rgba(225, 29, 72, 0.2);
+  --white: #FFFFFF;
+  --line: #D8D2C6;
+  --stage-1: #A9A297;
+  --stage-2: #8F887D;
+
+  /* 版式：u = min(视口宽, 视口高) / 1080，下限 0.5px */
+  --u: max(0.5px, calc(min(100vw, 100vh) / 1080));
+  --fs-title: calc(56 * var(--u));
+  --fs-panel: calc(40 * var(--u));
+  --fs-body: calc(34 * var(--u));
+  --fs-aux: calc(32 * var(--u));
+  --lh-title: 1.2;
+  --lh-panel: 1.3;
+  --lh-body: 1.5;
+  --lh-aux: 1.5;
+  --pad: calc(36 * var(--u));
+  --gap: calc(36 * var(--u));
+  --card-w: calc(588 * var(--u));
+  --card-pad: calc(36 * var(--u));
+  --block-gap: calc(30 * var(--u));
+  --line-w: 1px;
+  --ring-w: 3px;
+  --radius: calc(18 * var(--u));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  padding: var(--pad);
+  display: grid;
+  grid-template-columns: var(--card-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: var(--gap);
+  row-gap: var(--gap);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-aux);
+  line-height: var(--lh-aux);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: calc(12 * var(--u)) 0 0;
+  color: var(--ink-2);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: var(--fs-panel);
+  line-height: var(--lh-panel);
+  font-weight: 600;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* 左侧信息卡：标题块、选中原子面板、操作提示 */
+.card {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-pad);
+  background: var(--paper);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.readout {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--block-gap);
+  padding-top: var(--block-gap);
+  border-top: var(--line-w) solid var(--line);
+}
+
+.rows {
+  flex: 1 1 auto;
+  margin: calc(18 * var(--u)) 0 0;
+  display: grid;
+  row-gap: calc(12 * var(--u));
+  align-content: space-between;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: calc(150 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(12 * var(--u));
+  align-items: baseline;
+}
+
+.row dt { color: var(--ink-2); }
+
+.row dd {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  transition: color 200ms var(--ease);
+}
+
+.row--block { display: block; }
+
+.coords {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: start;
+  column-gap: calc(24 * var(--u));
+  font-size: var(--fs-aux);
+  line-height: var(--lh-aux);
+}
+
+.coords .axis { color: var(--ink-2); }
+
+.bonds {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: start;
+  column-gap: calc(24 * var(--u));
+  font-size: var(--fs-aux);
+  line-height: var(--lh-aux);
+}
+
+.hint {
+  margin: auto 0 0;
+  padding-top: var(--block-gap);
+  border-top: var(--line-w) solid var(--line);
+  color: var(--ink-2);
+}
+
+/* 右侧舞台 */
+.stage {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: radial-gradient(120% 100% at 50% 40%, var(--stage-1) 0%, var(--stage-2) 100%);
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+#scene.is-dragging { cursor: grabbing; }
+
+#scene:focus-visible {
+  outline: var(--line-w) solid var(--paper);
+  outline-offset: calc(-4 * var(--u));
+}
+
+.reticle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border: var(--ring-w) solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 calc(6 * var(--u)) var(--accent-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease);
+}
+
+.reset {
+  position: absolute;
+  top: calc(24 * var(--u));
+  right: calc(24 * var(--u));
+  padding: calc(8 * var(--u)) calc(18 * var(--u));
+  border: 0;
+  border-radius: calc(10 * var(--u));
+  background: var(--accent);
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 180ms var(--ease);
+}
+
+.reset:hover { opacity: 0.9; }
+
+.reset:active { opacity: 0.8; }
+
+.reset:focus-visible {
+  outline: var(--line-w) solid var(--paper);
+  outline-offset: calc(3 * var(--u));
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--card-pad);
+  color: var(--paper);
+  text-align: center;
+}
+
+[hidden] { display: none; }
+
+/* 图例条 */
+.legend {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: calc(48 * var(--u));
+  padding: calc(18 * var(--u)) calc(30 * var(--u));
+  background: var(--paper);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.legend-list {
+  display: flex;
+  gap: calc(48 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.swatch {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border: var(--line-w) solid var(--line);
+  border-radius: 50%;
+}
+
+.legend-symbol {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+}
+
+.legend-name,
+.legend-count { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<aside class="card" id="card">
+  <header class="title-block" id="title-block">
+    <h1 class="page-title">乙醇球棍模型</h1>
+    <p class="subtitle">C<sub>2</sub>H<sub>5</sub>OH · <span id="count-atoms">—</span> 个原子 · <span id="count-bonds">—</span> 根键</p>
+  </header>
+  <section class="readout" id="readout" aria-live="polite">
+    <h2 class="panel-title">选中原子</h2>
+    <dl class="rows">
+      <div class="row">
+        <dt>元素</dt>
+        <dd id="ro-element">—</dd>
+      </div>
+      <div class="row">
+        <dt>编号</dt>
+        <dd class="num" id="ro-id">—</dd>
+      </div>
+      <div class="row row--block">
+        <dt>坐标 / nm</dt>
+        <dd class="coords">
+          <span class="axis">x</span><span class="num" id="ro-x">—</span>
+          <span class="axis">y</span><span class="num" id="ro-y">—</span>
+          <span class="axis">z</span><span class="num" id="ro-z">—</span>
+        </dd>
+      </div>
+      <div class="row row--block">
+        <dt>键 / nm</dt>
+        <dd class="bonds" id="ro-bonds">
+          <span class="num">—</span><span class="num">—</span>
+          <span class="num">—</span><span class="num">—</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+  <p class="hint" id="hint">拖拽旋转 · 滚轮缩放 · 点击原子<br>← → 切换原子 · Esc 取消 · 双击复位</p>
+</aside>
+
+<main class="stage" id="stage">
+  <canvas id="scene" tabindex="0" aria-label="乙醇分子的球棍模型：拖拽旋转，滚轮缩放，点击原子查看元素、编号与坐标"></canvas>
+  <div class="reticle" id="reticle" aria-hidden="true" data-accent></div>
+  <button class="reset" id="reset" type="button" data-accent>复位视角</button>
+  <p class="fallback" id="fallback" hidden>当前浏览器无法创建 WebGL 上下文，分子模型无法显示。</p>
+  <noscript><p class="fallback">此页面需要启用 JavaScript 与 WebGL 才能显示分子模型。</p></noscript>
+</main>
+
+<section class="legend" id="legend" aria-label="元素图例">
+  <h2 class="panel-title">元素图例</h2>
+  <ul class="legend-list" id="legend-list"></ul>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/scene-data.js"></script>
+<script src="src/scene.js"></script>
+</body>
+</html>

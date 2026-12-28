@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <title>布局参考图 · 乙醇球棍模型</title>
+  <desc>1280×720 基准的页面布局：左侧信息卡，右侧舞台与图例条；舞台内是默认机位下分子的正投影。由 tools/gen_data.py 生成。</desc>
+  <rect id="page" x="0" y="0" width="1280" height="720" fill="#EAE5DC"/>
+  <rect id="card" data-role="card" x="24.00" y="24.00" width="392.00" height="672.00" rx="12.00" fill="#FBF9F5" stroke="#D8D2C6" stroke-width="1"/>
+  <rect id="stage" data-role="stage" x="440.00" y="24.00" width="816.00" height="587.33" rx="12.00" fill="#A9A297" stroke="#D8D2C6" stroke-width="1"/>
+  <rect id="legend" data-role="legend" x="440.00" y="635.33" width="816.00" height="60.67" rx="12.00" fill="#FBF9F5" stroke="#D8D2C6" stroke-width="1"/>
+  <rect x="48.00" y="48.00" width="344.00" height="85.00" rx="6" fill="none" stroke="#D8D2C6" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="58.00" y="74.00" font-size="16" fill="#5A5E6B">标题块</text>
+  <rect x="48.00" y="157.00" width="344.00" height="345.00" rx="6" fill="none" stroke="#D8D2C6" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="58.00" y="183.00" font-size="16" fill="#5A5E6B">选中原子面板</text>
+  <rect x="48.00" y="526.00" width="344.00" height="64.00" rx="6" fill="none" stroke="#D8D2C6" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="58.00" y="552.00" font-size="16" fill="#5A5E6B">操作提示</text>
+  <text x="460.00" y="671.67" font-size="20" fill="#14161C">元素图例</text>
+  <circle cx="590.00" cy="665.67" r="11" fill="#2B2D33" stroke="#D8D2C6" stroke-width="1"/>
+  <text x="610.00" y="671.67" font-size="18" fill="#14161C">C 碳 ×2</text>
+  <circle cx="740.00" cy="665.67" r="11" fill="#FFFFFF" stroke="#D8D2C6" stroke-width="1"/>
+  <text x="760.00" y="671.67" font-size="18" fill="#14161C">H 氢 ×6</text>
+  <circle cx="890.00" cy="665.67" r="11" fill="#E1251B" stroke="#D8D2C6" stroke-width="1"/>
+  <text x="910.00" y="671.67" font-size="18" fill="#14161C">O 氧 ×1</text>
+  <g id="molecule" data-az="36" data-el="26" data-fov="20" data-dist="1.37" data-scale="1215.669" data-target="0.1022,-0.0400,0.0000" data-bond-radius="0.008" data-cx="848.000" data-cy="317.667">
+    <g class="bond" data-bond="C1-C2">
+      <line data-half="a" x1="747.454" y1="241.905" x2="822.691" y2="265.868" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="822.691" y1="265.868" x2="897.929" y2="289.831" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="C2-O1">
+      <line data-half="a" x1="897.929" y1="289.831" x2="921.385" y2="223.658" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="921.385" y1="223.658" x2="944.842" y2="157.485" stroke="#E1251B" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="C1-H1">
+      <line data-half="a" x1="747.454" y1="241.905" x2="729.603" y2="292.382" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="729.603" y1="292.382" x2="711.753" y2="342.858" stroke="#FFFFFF" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="C1-H2">
+      <line data-half="a" x1="747.454" y1="241.905" x2="761.401" y2="188.954" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="761.401" y1="188.954" x2="775.348" y2="136.002" stroke="#FFFFFF" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="C1-H3">
+      <line data-half="a" x1="747.454" y1="241.905" x2="697.806" y2="227.325" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="697.806" y1="227.325" x2="648.158" y2="212.744" stroke="#FFFFFF" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="C2-H4">
+      <line data-half="a" x1="897.929" y1="289.831" x2="947.577" y2="304.411" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="947.577" y1="304.411" x2="997.225" y2="318.992" stroke="#FFFFFF" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="C2-H5">
+      <line data-half="a" x1="897.929" y1="289.831" x2="883.982" y2="342.783" stroke="#2B2D33" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="883.982" y1="342.783" x2="870.035" y2="395.734" stroke="#FFFFFF" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <g class="bond" data-bond="O1-H6">
+      <line data-half="a" x1="944.842" y1="157.485" x2="992.050" y2="173.395" stroke="#E1251B" stroke-width="19.451" stroke-linecap="butt"/>
+      <line data-half="b" x1="992.050" y1="173.395" x2="1039.257" y2="189.304" stroke="#FFFFFF" stroke-width="19.451" stroke-linecap="butt"/>
+    </g>
+    <circle class="atom" data-atom="C1" data-element="C" cx="747.454" cy="241.905" r="43.764" fill="#2B2D33" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="C2" data-element="C" cx="897.929" cy="289.831" r="43.764" fill="#2B2D33" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="O1" data-element="O" cx="944.842" cy="157.485" r="41.333" fill="#E1251B" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="H1" data-element="H" cx="711.753" cy="342.858" r="29.176" fill="#FFFFFF" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="H2" data-element="H" cx="775.348" cy="136.002" r="29.176" fill="#FFFFFF" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="H3" data-element="H" cx="648.158" cy="212.744" r="29.176" fill="#FFFFFF" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="H4" data-element="H" cx="997.225" cy="318.992" r="29.176" fill="#FFFFFF" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="H5" data-element="H" cx="870.035" cy="395.734" r="29.176" fill="#FFFFFF" stroke="#5A5E6B" stroke-width="1"/>
+    <circle class="atom" data-atom="H6" data-element="H" cx="1039.257" cy="189.304" r="29.176" fill="#FFFFFF" stroke="#5A5E6B" stroke-width="1"/>
+    <text class="atom-label" data-atom="C1" x="699.72" y="210.94" font-size="14" text-anchor="middle" fill="#14161C">C1</text>
+    <text class="atom-label" data-atom="C2" x="950.13" y="265.73" font-size="14" text-anchor="middle" fill="#14161C">C2</text>
+    <text class="atom-label" data-atom="O1" x="974.50" y="113.42" font-size="14" text-anchor="middle" fill="#14161C">O1</text>
+    <text class="atom-label" data-atom="H1" x="667.33" y="356.07" font-size="14" text-anchor="middle" fill="#14161C">H1</text>
+    <text class="atom-label" data-atom="H2" x="758.57" y="99.06" font-size="14" text-anchor="middle" fill="#14161C">H2</text>
+    <text class="atom-label" data-atom="H3" x="608.16" y="196.74" font-size="14" text-anchor="middle" fill="#14161C">H3</text>
+    <text class="atom-label" data-atom="H4" x="1042.40" y="324.39" font-size="14" text-anchor="middle" fill="#14161C">H4</text>
+    <text class="atom-label" data-atom="H5" x="882.31" y="444.21" font-size="14" text-anchor="middle" fill="#14161C">H5</text>
+    <text class="atom-label" data-atom="H6" x="1076.77" y="169.13" font-size="14" text-anchor="middle" fill="#14161C">H6</text>
+  </g>
+  <text x="24.00" y="714.00" font-size="13" fill="#5A5E6B">布局参考图 · 1280×720 基准（u = 短边 / 1080 = 0.6667 px）· 由 tools/gen_data.py 生成</text>
+</svg>
